@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosso Universo 🚀</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06070d',
+            midnight: '#0c1021',
+            indigoDeep: '#151936',
+            roseGold: '#e8b4b8',
+            champagne: '#f3d5a5',
+            lavenderGlow: '#c4b5fd',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos separados -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="relative antialiased selection:bg-roseGold/30 selection:text-white">
+  <audio id="bg-audio" loop preload="auto" src="need-you-now.mp3"></audio>
+
+  <canvas id="cosmos-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div id="supernova-flash" class="fixed inset-0 z-[64]"></div>
+  <div id="shockwave-ring"></div>
+  <div id="floating-wishes" class="fixed inset-0 pointer-events-none z-[68] overflow-hidden"></div>
+
+  <!-- OPENING SCREEN -->
+  <section id="opening-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 py-10 text-center transition-all duration-700"
+    style="background: radial-gradient(circle at center, rgba(21,25,54,0.88) 0%, rgba(6,7,13,0.97) 72%);">
+    <div class="mini-solar absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+      <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full"
+           style="background: radial-gradient(circle at 35% 35%, #fff9e6, #f3d5a5 45%, #e8b4b8 100%); box-shadow: 0 0 36px rgba(243,213,165,0.65), 0 0 70px rgba(232,180,184,0.28);"></div>
+      <div class="mini-orbit mini-orbit-1"><span class="mini-planet-dot w-2.5 h-2.5 bg-amber-200 text-amber-200"></span></div>
+      <div class="mini-orbit mini-orbit-2"><span class="mini-planet-dot w-3 h-3 bg-rose-300 text-rose-300"></span></div>
+      <div class="mini-orbit mini-orbit-3"><span class="mini-planet-dot w-3.5 h-3.5 bg-sky-300 text-sky-300"></span></div>
+      <div class="mini-orbit mini-orbit-4"><span class="mini-planet-dot w-3 h-3 bg-violet-300 text-violet-300"></span></div>
+    </div>
+
+    <div class="relative z-10 max-w-xl mx-auto flex flex-col items-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs tracking-[0.22em] uppercase text-champagne/90 border border-champagne/25 bg-midnight/50 backdrop-blur-md mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-roseGold animate-pulse"></span>
+        Vamos celebrar mais um ano, Meu Amor.
+      </span>
+
+      <h1 class="font-serif italic text-2xl sm:text-4xl md:text-[2.6rem] leading-snug sm:leading-[1.3] text-gradient-gold drop-shadow-[0_6px_28px_rgba(243,213,165,0.18)] mb-6 px-2">
+        “Que felicidade estarmos aqui juntos mais um ano, nesse ano novo que está chegando, e eu queria dizer umas palavras para você.”
+      </h1>
+
+      <p class="text-xs sm:text-sm text-indigo-100/75 tracking-wide mb-9 max-w-md">
+        Os planetas, os astros se alinharam, e nesse universo imenso encontrei você.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+        <button id="start-orbit-btn" type="button"
+          class="group relative w-full sm:w-auto px-8 py-4 rounded-full font-medium text-sm tracking-wide text-obsidian transition-all duration-300 active:scale-95 shadow-[0_10px_35px_rgba(243,213,165,0.35)] hover:shadow-[0_14px_45px_rgba(232,180,184,0.48)]"
+          style="background: linear-gradient(135deg, #fff5e6 0%, #f3d5a5 48%, #e8b4b8 100%);">
+          <span class="relative z-10 flex items-center justify-center gap-2.5">
+            <span>Iniciar nossa órbita</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <p id="opening-song-hint" class="mt-5 text-[11px] text-roseGold/80 tracking-wide">
+        Need You Now • música pronta para tocar ao iniciar a órbita
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE -->
+  <div id="main-experience" class="relative z-10 opacity-0 pointer-events-none transition-opacity duration-1000">
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl">
+      <nav class="glass-card rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs tracking-wide">
+        <a href="#alinhamento" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-champagne hover:bg-white/10 transition">Planetas</a>
+        <a href="#memorias" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-indigo-100/80 hover:text-champagne hover:bg-white/10 transition">Memórias</a>
+        <a href="#carta" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-indigo-100/80 hover:text-champagne hover:bg-white/10 transition">Carta</a>
+        <a href="#brinde" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-full text-indigo-100/80 hover:text-champagne hover:bg-white/10 transition">Novo Ano</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: SOLAR SYSTEM -->
+    <section id="alinhamento" class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-28 pb-16">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-roseGold/90 mb-3">Capítulo I • O Alinhamento</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-gradient-gold font-medium mb-3">Os Planetas do Nosso Universo</h2>
+        <p class="text-xs sm:text-sm text-indigo-100/75 leading-relaxed">Toque em cada planeta para descobrir o pedacinho do universo que me faz lembrar você.</p>
+      </div>
+
+      <div id="solar-stage" class="solar-stage my-2">
+        <div class="sun-core" title="Nosso Sol — o calor que nos mantém em órbita"></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-xl mx-auto" id="planet-chips"></div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button id="toggle-orbit-btn" type="button" class="px-4 py-2 rounded-full text-xs text-champagne/90 border border-champagne/25 bg-midnight/60 hover:bg-champagne/10 transition">Pausar órbita</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: POLAROID GALLERY -->
+    <section id="memorias" class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-roseGold/90 mb-3">Capítulo II • Constelação de Memórias</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-gradient-gold font-medium mb-3">Nossos Momentos Favoritos</h2>
+        <p class="text-xs sm:text-sm text-indigo-100/75 leading-relaxed">
+          Nossas quatro memórias já estão aqui. Para mim, elas são minhas favoritas.
+        </p>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-6 max-w-6xl w-full mx-auto"></div>
+    </section>
+
+    <!-- SECTION 3: LETTER -->
+    <section id="carta" class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 py-20">
+      <div class="glass-card-rose rounded-3xl max-w-3xl w-full mx-auto px-6 py-10 sm:px-14 sm:py-16 relative overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-roseGold/15 blur-3xl pointer-events-none"></div>
+        <div class="text-center mb-10 reveal-item">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-roseGold/90 mb-3">Capítulo III • Carta de Ano Novo</p>
+          <h2 class="font-serif text-3xl sm:text-5xl text-gradient-gold font-medium">Palavras do Meu Universo</h2>
+          <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-champagne/60 to-transparent mx-auto mt-5"></div>
+        </div>
+        <div class="space-y-6 font-serif text-lg sm:text-[1.35rem] leading-relaxed text-[#f6efe8]/95">
+          <p class="reveal-item">Meu amor, às vezes paro para olhar o céu, o nosso céu tem tanto a nos contar e convidar a refletir,  e penso na imensidão de coincidências que precisaram acontecer para que nós dois nos encontrássemos. Entre bilhões de estrelas, multiversos, caminhos e histórias,<em class="text-champagne">os nossos planetas finalmente se alinharam</em>.</p>
+          <p class="reveal-item">Chegar a mais um Ano Novo ao seu lado é o meu presente mais bonito. Cada risada boba, cada abraço demorado, cada conversa longa, cada paciência foi se construindo numa constelação inteira que só nós dois sabemos ler.</p>
+          <p class="reveal-item">Se o universo for feito de ciclos, eu quero repetir todos eles com você. Obrigado por ser casa, abrigo, leveza e brilho nos meus dias mesmo quando alguma nuvem resolve passar por perto.</p>
+          <p class="reveal-item">Faltam dois dias, mas mesmo assim, para este novo ano que começa, eu te desejo sonhos imensos, paz no coração e a certeza de que você nunca estará sozinho(a). Estarei aqui, torcendo por você, segurando a sua mão e celebrando cada nova órbita que a vida nos der. Sendo seu parceiro. Que nossa mão seja sempre leve nessa caminhada. Você vive em mim.</p>
+          <p class="reveal-item pt-4 text-right italic text-champagne text-xl sm:text-2xl">Com todo o meu amor,<br /><span class="text-roseGold">Sempre seu André Higino, Eu te amo ♡</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: NEW YEAR TOAST -->
+    <section id="brinde" class="min-h-[85vh] flex flex-col items-center justify-center px-4 sm:px-6 pt-16 pb-32 text-center">
+      <div class="max-w-2xl mx-auto">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-roseGold/90 mb-3">Capítulo IV • Nosso Próximo Ciclo</p>
+        <h2 class="font-serif text-4xl sm:text-6xl text-gradient-gold font-medium mb-6 leading-tight">Brinde ao Nosso<br />Novo Ano</h2>
+        <p class="text-sm sm:text-base text-indigo-100/80 max-w-lg mx-auto mb-10 leading-relaxed">Que os próximos 365 dias sejam iluminados por carinho, cumplicidade e muitos novos sonhos realizados lado a lado.</p>
+        <button id="wish-btn" type="button"
+          class="px-8 py-4 rounded-full font-medium text-sm sm:text-base tracking-wide text-obsidian shadow-[0_12px_40px_rgba(243,213,165,0.35)] hover:shadow-[0_16px_50px_rgba(232,180,184,0.5)] transition-all duration-300 active:scale-95"
+          style="background: linear-gradient(135deg, #fff5e6 0%, #f3d5a5 48%, #e8b4b8 100%);">
+          ✨ Faça um pedido para o nosso novo ano, make a wish ✨
+        </button>
+        <div id="final-wish-message" class="mt-10 opacity-0 translate-y-4 transition-all duration-1000">
+          <p class="font-serif italic text-2xl sm:text-3xl text-champagne leading-snug">“Abençoado seja 2027, meu amor. Que nossos planetas continuem sempre em órbita um do outro.”</p>
+          <p class="mt-3 text-xs text-roseGold/85 tracking-widest uppercase" id="wish-counter-label"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pb-24 text-center text-[11px] text-indigo-100/45 tracking-widest uppercase">Feito com amor sob as estrelas • Feliz Ano Novo</footer>
+
+    <!-- Floating Music Pill -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+      <div id="music-pill" class="glass-card rounded-full px-3 py-2 flex items-center gap-2.5 shadow-[0_12px_35px_rgba(0,0,0,0.55)]">
+        <button id="music-toggle-btn" type="button" aria-label="Tocar ou pausar música" class="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-champagne to-roseGold text-obsidian shadow hover:scale-105 active:scale-95 transition">
+          <svg id="icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="flex items-end gap-[2.5px] h-4 w-5 justify-center">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </div>
+        <div class="hidden sm:flex flex-col pr-1 max-w-[140px]">
+          <span id="song-title-display" class="text-[11px] font-medium text-champagne truncate">Need You Now</span>
+          <span id="song-status-display" class="text-[9px] text-indigo-100/60">Em órbita</span>
+        </div>
+        <button id="mute-toggle-btn" type="button" aria-label="Silenciar" class="w-8 h-8 rounded-full flex items-center justify-center text-champagne/80 hover:bg-white/10 transition">
+          <svg id="icon-vol-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+          <svg id="icon-vol-off" class="w-4 h-4 hidden text-roseGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm12 4l-6 6m0-6l6 6"/></svg>
+        </button>
+        <button type="button" data-open-music-modal aria-label="Trocar música" class="px-2.5 py-1.5 rounded-full text-[10px] sm:text-[11px] border border-champagne/25 text-champagne hover:bg-champagne/10 transition">Música</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="planet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+    <div class="glass-card-rose rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative">
+      <button id="close-planet-modal" type="button" aria-label="Fechar" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-indigo-100/70 hover:text-white hover:bg-white/10 transition">✕</button>
+      <div id="modal-planet-visual" class="w-20 h-20 rounded-full mx-auto mb-5 relative flex items-center justify-center"></div>
+      <p id="modal-planet-subtitle" class="text-[11px] uppercase tracking-[0.24em] text-roseGold/90 mb-1"></p>
+      <h3 id="modal-planet-name" class="font-serif text-3xl sm:text-4xl text-gradient-gold font-medium mb-4"></h3>
+      <p id="modal-planet-text" class="font-serif italic text-lg sm:text-xl leading-relaxed text-[#f6efe8]/95"></p>
+    </div>
+  </div>
+
+  <div id="music-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md">
+    <div class="glass-card-rose rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button id="close-music-modal" type="button" aria-label="Fechar" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-indigo-100/70 hover:text-white hover:bg-white/10 transition">✕</button>
+      <p class="text-[11px] uppercase tracking-[0.22em] text-roseGold/90 mb-1">Trilha Sonora do Casal</p>
+      <h3 class="font-serif text-3xl text-gradient-gold font-medium mb-3">Adicione nossa outra música</h3>
+      <p class="text-xs sm:text-sm text-indigo-100/75 leading-relaxed mb-6">Escolha uma música do seu celular ou computador (<span class="text-champagne">.mp3, .wav, .ogg</span>). Ela começará a tocar suavemente quando a órbita iniciar.</p>
+      <label for="audio-file-input" class="flex flex-col items-center justify-center gap-2 w-full py-7 px-4 rounded-2xl border border-dashed border-champagne/40 bg-midnight/60 hover:bg-champagne/10 cursor-pointer transition text-center">
+        <span class="text-sm font-medium text-champagne">Selecionar arquivo de áudio</span>
+        <span id="uploaded-file-name" class="text-[11px] text-indigo-100/60">Música padrão: Need You Now</span>
+      </label>
+      <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <button id="use-ambient-btn" type="button" class="text-xs text-roseGold/90 hover:text-champagne underline underline-offset-4 transition">Usar som cósmico padrão</button>
+        <button id="confirm-music-btn" type="button" class="px-5 py-2.5 rounded-full text-xs font-medium text-obsidian bg-gradient-to-r from-champagne to-roseGold hover:opacity-95 transition">Pronto</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-obsidian/88 backdrop-blur-md">
+    <div class="relative max-w-2xl w-full flex flex-col items-center">
+      <button id="close-lightbox" type="button" aria-label="Fechar foto" class="self-end mb-3 w-9 h-9 rounded-full flex items-center justify-center text-white bg-white/10 hover:bg-white/20 transition">✕</button>
+      <div id="lightbox-content" class="w-full rounded-2xl overflow-hidden border border-champagne/25 shadow-2xl bg-midnight"></div>
+      <p id="lightbox-caption" class="mt-4 font-serif italic text-xl sm:text-2xl text-champagne text-center"></p>
+    </div>
+  </div>
+
+  <!-- Scripts separados -->
+  <script src="script.js"></script>
+</body>
+</html>

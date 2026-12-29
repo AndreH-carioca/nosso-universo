@@ -1,0 +1,275 @@
+/* ============================================
+   BASE & COSMIC VELVET THEME
+============================================ */
+html {
+  scroll-behavior: smooth;
+  background-color: #06070d;
+  color: #f8f4f0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(196, 181, 253, 0.09) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 35%, rgba(232, 180, 184, 0.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 85%, rgba(243, 213, 165, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, #06070d 0%, #0b0e1e 45%, #090b16 100%);
+  min-height: 100vh;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(16, 20, 42, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(243, 213, 165, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-rose {
+  background: rgba(20, 18, 38, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 180, 184, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(232, 180, 184, 0.08);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fff5e6 0%, #f3d5a5 45%, #e8b4b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Miniature Orbit (Opening Screen) */
+.mini-solar {
+  position: relative;
+  width: min(86vw, 460px);
+  height: min(86vw, 460px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mini-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(243, 213, 165, 0.14);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mini-planet-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 14px currentColor;
+}
+
+@keyframes spinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.mini-orbit-1 { width: 32%; height: 32%; animation: spinSlow 14s linear infinite; }
+.mini-orbit-2 { width: 52%; height: 52%; animation: spinSlow 24s linear infinite reverse; }
+.mini-orbit-3 { width: 74%; height: 74%; animation: spinSlow 36s linear infinite; }
+.mini-orbit-4 { width: 96%; height: 96%; animation: spinSlow 52s linear infinite reverse; }
+
+/* Supernova Flash & Shockwave */
+#supernova-flash {
+  background: radial-gradient(circle, rgba(255, 245, 224, 0.98) 0%, rgba(243, 213, 165, 0.75) 28%, rgba(232, 180, 184, 0.45) 55%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease-out;
+}
+
+#supernova-flash.active { opacity: 1; }
+
+#shockwave-ring {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid rgba(243, 213, 165, 0.9);
+  box-shadow: 0 0 40px rgba(232, 180, 184, 0.8), inset 0 0 30px rgba(243, 213, 165, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 65;
+}
+
+@keyframes shockwaveExpand {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; border-width: 6px; }
+  100% { transform: translate(-50%, -50%) scale(110); opacity: 0; border-width: 1px; }
+}
+
+#shockwave-ring.animate {
+  animation: shockwaveExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Interactive Solar System */
+.solar-stage {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.sun-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(46px, 11vw, 84px);
+  height: clamp(46px, 11vw, 84px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #fff9e6 0%, #f8d48c 35%, #e59866 72%, #c96f53 100%);
+  box-shadow: 0 0 35px rgba(243, 213, 165, 0.75), 0 0 80px rgba(232, 180, 184, 0.35);
+  z-index: 20;
+  animation: sunPulse 4s ease-in-out infinite;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px dashed rgba(243, 213, 165, 0.18);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-spinner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbitRotate linear infinite;
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.planet-btn {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 0;
+  z-index: 30;
+}
+
+.planet-btn:hover, .planet-btn:focus-visible {
+  transform: translate(-50%, -50%) scale(1.35);
+  outline: none;
+  z-index: 40;
+}
+
+.solar-stage.paused .orbit-spinner { animation-play-state: paused; }
+
+.saturn-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 195%;
+  height: 55%;
+  border: 2.5px solid rgba(243, 213, 165, 0.72);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(243, 213, 165, 0.3);
+}
+
+/* Audio Equalizer */
+.eq-bar {
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3d5a5, #e8b4b8);
+  height: 4px;
+  transition: height 0.2s ease;
+}
+
+.playing .eq-bar { animation: eqBounce 0.9s ease-in-out infinite alternate; }
+.playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+.playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+.playing .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+
+@keyframes eqBounce {
+  0% { height: 4px; }
+  100% { height: 15px; }
+}
+
+/* Polaroid Gallery */
+.polaroid-card {
+  background: rgba(255, 250, 245, 0.95);
+  color: #241e2f;
+  border-radius: 12px;
+  padding: 12px 12px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(232, 180, 184, 0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.polaroid-card:hover {
+  transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 32px rgba(243, 213, 165, 0.25);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.float-slow { animation: gentleFloat 6s ease-in-out infinite; }
+.float-delay { animation: gentleFloat 7.5s ease-in-out 1.2s infinite; }
+
+/* Scroll Reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.visible { opacity: 1; transform: translateY(0); }
+
+.screen-fade-out {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+@keyframes riseHeart {
+  0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(-105vh) scale(1.25) rotate(18deg); opacity: 0; }
+}
+
+.floating-wish-item {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 70;
+  animation: riseHeart linear forwards;
+}
